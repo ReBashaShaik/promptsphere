@@ -1,0 +1,17 @@
+<div class="header-container">
+  <h2>All Prompts</h2>
+  <a routerLink="/prompts/add" class="btn btn-primary">+ Create New Prompt</a>
+</div>
+
+<div class="prompts-grid">
+  <div *ngIf="prompts.length === 0" class="empty-state">
+    <p>No prompts found. Be the first to create one!</p>
+  </div>
+  
+  <div class="prompt-card" *ngFor="let prompt of prompts" [routerLink]="['/prompts', prompt.id]">
+    <h3>{{ prompt.title }}</h3>
+    <div class="meta">
+      <span class="badge complexity-badge">Complexity: {{ prompt.complexity }}/10</span>
+    </div>
+  </div>
+</div>

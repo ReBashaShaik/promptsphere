@@ -1,0 +1,26 @@
+<div class="header-container" *ngIf="prompt">
+  <a routerLink="/prompts" class="back-link">← Back to Prompts</a>
+</div>
+
+<div class="detail-card" *ngIf="prompt; else loading">
+  <h2>{{ prompt.title }}</h2>
+  
+  <div class="meta-info">
+    <span class="badge complexity-badge">Complexity: {{ prompt.complexity }}/10</span>
+    <span class="badge views-badge">
+      <i class="icon-eye"></i> Views: {{ prompt.view_count || 0 }} <span class="live-indicator"></span>
+    </span>
+    <span class="date">{{ prompt.created_at | date:'medium' }}</span>
+  </div>
+
+  <div class="content-body">
+    <p>{{ prompt.content }}</p>
+  </div>
+</div>
+
+<ng-template #loading>
+  <div class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading prompt...</p>
+  </div>
+</ng-template>

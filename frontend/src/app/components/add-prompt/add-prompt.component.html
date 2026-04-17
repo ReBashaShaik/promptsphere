@@ -1,0 +1,64 @@
+<div class="header-container">
+  <a routerLink="/prompts" class="back-link">← Back to Prompts</a>
+  <h2>Create New Prompt</h2>
+</div>
+
+<div class="form-card">
+  <form [formGroup]="promptForm" (ngSubmit)="onSubmit()">
+    
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input 
+        id="title" 
+        type="text" 
+        formControlName="title" 
+        placeholder="e.g. Cyberpunk City"
+        [ngClass]="{ 'is-invalid': f['title'].touched && f['title'].invalid }"
+      >
+      <div *ngIf="f['title'].touched && f['title'].invalid" class="error-msg">
+        <span *ngIf="f['title'].errors?.['required']">Title is required.</span>
+        <span *ngIf="f['title'].errors?.['minlength']">Title must be at least 3 characters.</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="complexity">Complexity (1-10)</label>
+      <div class="range-container">
+        <input 
+          id="complexity" 
+          type="range" 
+          min="1" 
+          max="10" 
+          formControlName="complexity"
+        >
+        <span class="range-value">{{ f['complexity'].value }}</span>
+      </div>
+      <div *ngIf="f['complexity'].touched && f['complexity'].invalid" class="error-msg">
+        <span *ngIf="f['complexity'].errors?.['required']">Complexity is required.</span>
+        <span *ngIf="f['complexity'].errors?.['min'] || f['complexity'].errors?.['max']">Must be between 1 and 10.</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="content">Content</label>
+      <textarea 
+        id="content" 
+        rows="5" 
+        formControlName="content" 
+        placeholder="Write your prompt details here..."
+        [ngClass]="{ 'is-invalid': f['content'].touched && f['content'].invalid }"
+      ></textarea>
+      <div *ngIf="f['content'].touched && f['content'].invalid" class="error-msg">
+        <span *ngIf="f['content'].errors?.['required']">Content is required.</span>
+        <span *ngIf="f['content'].errors?.['minlength']">Content must be at least 20 characters.</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Creating...' : 'Create Prompt' }}
+      </button>
+    </div>
+    
+  </form>
+</div>
